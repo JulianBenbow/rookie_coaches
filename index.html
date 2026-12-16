@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rookie coaches in the finals</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142b40;background:white;font:16px system-ui,sans-serif}main{max-width:1400px;margin:auto;height:100vh;height:100dvh;display:flex;flex-direction:column}nav{display:flex;align-items:center;gap:6px;padding:12px 2%;border-bottom:1px solid #dce4ea;flex-wrap:wrap}a{color:inherit;text-decoration:none;font-weight:700;padding:9px 15px;border-radius:6px;font-size:14px}a:hover{background:#edf2f6}a[aria-current]{color:white;background:var(--c,#142b40)}a:focus-visible{outline:3px solid #1196a5;outline-offset:2px}#open{margin-left:auto;font-size:13px;color:#456074}iframe{border:0;width:100%;flex:1;min-height:0;display:block}
+@media(max-width:680px){nav{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:7px 4px}a{text-align:center;font-size:13px;padding:10px 0}#open,.extra{display:none}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Choose a league">
+<a href="All.html" data-key="All">All<span class="extra"> leagues</span></a>
+<a href="MLB.html" data-key="MLB" style="--c:#a33943">MLB</a>
+<a href="MLS.html" data-key="MLS" style="--c:#007966">MLS</a>
+<a href="NBA.html" data-key="NBA" style="--c:#ad490d">NBA</a>
+<a href="NFL.html" data-key="NFL" style="--c:#275da6">NFL</a>
+<a href="NHL.html" data-key="NHL" style="--c:#604a93">NHL</a>
+<a id="open" href="All.html" target="_blank" rel="noopener">Open chart ↗</a>
+</nav>
+<iframe title="Rookie coaches in the finals" id="chart"></iframe>
+</main>
+<script>
+const links=[...document.querySelectorAll('[data-key]')],frame=document.querySelector('#chart'),small=matchMedia('(max-width: 760px)');
+function render(){
+ const key=(location.hash.slice(1)||new URLSearchParams(location.search).get('league')||'All').toUpperCase();
+ const active=links.find(a=>a.dataset.key.toUpperCase()===key)||links[0];
+ for(const a of links){
+  a.href=a.dataset.key+(small.matches?'_mobile':'')+'.html';
+  if(a===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ }
+ frame.title=active.textContent+' | Rookie coaches in the finals';
+ document.title=frame.title;
+ document.querySelector('#open').href=active.href;
+ if(frame.src!==active.href)frame.src=active.href;
+}
+for(const a of links)a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();location.hash=a.dataset.key};
+window.addEventListener('hashchange',render);small.addEventListener('change',render);render();
+</script>
+</body>
+</html>
